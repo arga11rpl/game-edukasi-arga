@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History Explorer</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- HALAMAN UTAMA -->
+        <section id="home" class="screen active">
+            <div class="icon">🏛️</div>
+            <h1>HISTORY EXPLORER</h1>
+            <p class="subtitle">Game Kuis Sejarah Indonesia</p>
+
+            <p>
+                Uji pengetahuanmu tentang sejarah perjuangan
+                bangsa Indonesia melalui permainan ini!
+            </p>
+
+            <button onclick="showInstructions()">MULAI GAME</button>
+        </section>
+
+        <!-- INSTRUKSI -->
+        <section id="instructions" class="screen">
+            <h1>📜 Petunjuk Permainan</h1>
+
+            <div class="rules">
+                <p>1. Game terdiri dari 10 pertanyaan.</p>
+                <p>2. Pilih satu jawaban yang benar.</p>
+                <p>3. Setiap jawaban benar mendapat 10 poin.</p>
+                <p>4. Jawaban salah tidak mendapat poin.</p>
+                <p>5. Selesaikan semua pertanyaan untuk melihat hasil.</p>
+            </div>
+
+            <button onclick="startGame()">MULAI BERMAIN</button>
+            <button class="secondary" onclick="goHome()">KEMBALI</button>
+        </section>
+
+        <!-- HALAMAN PERMAINAN -->
+        <section id="game" class="screen">
+
+            <div class="top-info">
+                <span id="questionNumber">Soal 1/10</span>
+                <span>⭐ Skor: <b id="score">0</b></span>
+            </div>
+
+            <div class="progress">
+                <div id="progressBar"></div>
+            </div>
+
+            <h2 id="question">Pertanyaan muncul di sini</h2>
+
+            <div id="answers" class="answers"></div>
+
+            <p id="feedback"></p>
+
+            <button id="nextButton" onclick="nextQuestion()" disabled>
+                SOAL BERIKUTNYA
+            </button>
+
+        </section>
+
+        <!-- HALAMAN HASIL -->
+        <section id="result" class="screen">
+            <div class="icon">🏆</div>
+            <h1>GAME SELESAI!</h1>
+
+            <p>Skor akhir kamu:</p>
+
+            <h2 id="finalScore">0</h2>
+
+            <h3 id="message"></h3>
+
+            <button onclick="startGame()">MAIN KEMBALI</button>
+            <button class="secondary" onclick="goHome()">HALAMAN UTAMA</button>
+        </section>
+
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
